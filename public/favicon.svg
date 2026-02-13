@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Background with gradient -->
+  <defs>
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a0f"/>
+      <stop offset="100%" style="stop-color:#141420"/>
+    </linearGradient>
+    <linearGradient id="accent-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00f5d4"/>
+      <stop offset="100%" style="stop-color:#00d4aa"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Card background -->
+  <rect width="32" height="32" rx="8" fill="url(#bg-gradient)"/>
+
+  <!-- SF Lettermark -->
+  <g filter="url(#glow)">
+    <!-- S -->
+    <path d="M9 10C9 10 9 8 12 8H14C17 8 17 10 17 10C17 10 17 12 14 12H11C11 12 11 14 14 14H16C19 14 19 16 19 16C19 16 19 18 16 18H14C11 18 11 16 11 16"
+          stroke="url(#accent-gradient)"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"/>
+
+    <!-- F -->
+    <path d="M21 8V18M21 8H25M21 12H25"
+          stroke="url(#accent-gradient)"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"/>
+  </g>
+
+  <!-- Accent dots -->
+  <circle cx="7" cy="24" r="1.5" fill="#00f5d4" opacity="0.8"/>
+  <circle cx="24" cy="24" r="1" fill="#a855f7" opacity="0.6"/>
+</svg>

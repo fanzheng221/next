@@ -1,0 +1,400 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   StoryForge AI Design System - Glassmorphism + Cyber Tech
+   Theme: Cinema Dark (电影暗) + Play Red (播放红)
+   Concept: A professional AI video generation platform with tech aesthetics
+============================================================ */
+
+@theme inline {
+  /* Font Family */
+  --font-family: var(--font-plus-jakarta-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-plus-jakarta-sans), system-ui, -apple-system, sans-serif;
+
+  /* Brand Colors - Cinema Dark + Play Red */
+  --color-primary: #0F0F23;
+  --color-secondary: #1E1B4B;
+  --color-cta: #E11D48;
+  --color-accent: #8B5CF6;
+
+  /* Accent Colors (for compatibility) */
+  --color-accent-primary: #E11D48;
+  --color-accent-secondary: #f97316;
+  --color-accent-purple: #8B5CF6;
+  --color-accent-blue: #3b82f6;
+
+  /* Background Colors */
+  --color-bg-primary: #000000;
+  --color-bg-secondary: #0a0a0f;
+  --color-bg-tertiary: #1a1a24;
+  --color-bg-elevated: #1e1e2e;
+  --color-bg-card: rgba(255, 255, 255, 0.05);
+  --color-bg-card-hover: rgba(255, 255, 255, 0.08);
+
+  /* Text Colors */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a0a0b0;
+  --color-text-tertiary: #6b7280;
+  --color-text-muted: #606070;
+  --color-text-dim: #404050;
+  --color-text-disabled: #4b5563;
+
+  /* Border Colors */
+  --color-border: #2a2a3a;
+  --color-border-hover: #3a3a4a;
+  --color-border-focus: #E11D48;
+
+  /* Glass Effects */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: 12px;
+
+  /* Functional Colors */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+
+  /* Tailwind Mapping - Background */
+  --color-background: var(--color-bg-primary);
+  --color-muted: var(--color-bg-secondary);
+  --color-card: var(--color-bg-card);
+
+  /* Tailwind Mapping - Foreground */
+  --color-foreground: var(--color-text-primary);
+  --color-card-foreground: var(--color-text-primary);
+  --color-muted-foreground: var(--color-text-secondary);
+
+  /* Tailwind Mapping - Primary */
+  --color-primary: var(--color-cta);
+  --color-primary-foreground: #ffffff;
+
+  /* Tailwind Mapping - Secondary */
+  --color-secondary: var(--color-bg-card);
+  --color-secondary-foreground: var(--color-text-primary);
+
+  /* Tailwind Mapping - Accent */
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: #ffffff;
+
+  /* Tailwind Mapping - Destructive */
+  --color-destructive: var(--color-error);
+  --color-destructive-foreground: white;
+
+  /* Tailwind Mapping - Border */
+  --color-input: var(--color-border);
+  --color-ring: var(--color-border-focus);
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+
+  /* Font Size Scale */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+  --font-size-5xl: 3rem;
+  --font-size-6xl: 4rem;
+
+  /* Spacing Scale */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+}
+@utility border-glass-border{
+  border-color: var(--glass-border);
+}
+
+/* ============================================================
+   Reduced Motion Support
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   Base Styles
+============================================================ */
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    font-size: 48px;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 36px;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: 30px;
+    line-height: 1.4;
+  }
+
+  h4 {
+    font-size: 24px;
+    line-height: 1.5;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: var(--color-cta);
+    color: #ffffff;
+  }
+
+  /* Focus Styles */
+  *:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================
+   Component Classes - Glassmorphism + Tech Effects
+============================================================ */
+
+@layer components {
+  /* Glass Base */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+  }
+
+  /* Glass Card */
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-2xl);
+    padding: 1.5rem;
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    background: var(--color-bg-card-hover);
+    box-shadow: 0 20px 25px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Neon Border Effect */
+  .neon-border {
+    position: relative;
+  }
+
+  .neon-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--color-cta), var(--color-accent));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .neon-border:hover::before {
+    opacity: 1;
+  }
+
+  /* Glow Effects */
+  .glow-primary {
+    box-shadow: 0 0 20px rgba(225, 29, 72, 0.3), 0 0 40px rgba(225, 29, 72, 0.1);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), 0 0 40px rgba(139, 92, 246, 0.1);
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    background-image: linear-gradient(135deg, #E11D48 0%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Animated Background */
+  .animated-bg {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .animated-bg::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center, rgba(225, 29, 72, 0.1) 0%, transparent 70%);
+    animation: float 20s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    33% {
+      transform: translate(30px, -30px) rotate(120deg);
+    }
+    66% {
+      transform: translate(-20px, 20px) rotate(240deg);
+    }
+  }
+
+  /* Grid Background */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  /* Display Typography Utilities */
+  .text-display-xs {
+    font-size: var(--font-size-2xl);
+    line-height: 1.2;
+  }
+
+  .text-display-sm {
+    font-size: var(--font-size-3xl);
+    line-height: 1.2;
+  }
+
+  .text-display-md {
+    font-size: var(--font-size-4xl);
+    line-height: 1.1;
+  }
+
+  .text-display-lg {
+    font-size: var(--font-size-5xl);
+    line-height: 1.1;
+  }
+
+  .text-display-xl {
+    font-size: var(--font-size-6xl);
+    line-height: 1;
+  }
+}
+
+/* ============================================================
+   Animation Keyframes
+============================================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   Custom Scrollbar
+============================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-hover);
+}
+
+/* ============================================================
+   Shadcn/ui Theme Integration
+============================================================ */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}

@@ -1,0 +1,338 @@
+// prisma/schema.prisma
+// Define your database models
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 用户模型
+model User {
+  id            String         @id @default(cuid())
+  email         String        @unique
+  name          String?
+  avatar        String?
+  password      String?        // 密码哈希（可选，支持 OAuth 用户无密码）
+  emailVerified DateTime?      // 邮箱验证时间
+  image         String?        // 头像URL
+  subscription  Subscription @default(FREE)
+  credits       Int           @default(100)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  // NextAuth.js 关联
+  accounts      Account[]
+  sessions      Session[]
+
+  novels        Novel[]
+  videos        Video[]
+  projects      Project[]
+}
+
+// NextAuth.js Account 模型
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+// NextAuth.js Session 模型
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// NextAuth.js VerificationToken 模型（用于邮箱验证等）
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// NextAuth.js PasswordResetToken 模型（用于密码重置）
+model PasswordResetToken {
+  id         String   @id @default(cuid())
+  email      String
+  token      String   @unique
+  expires    DateTime
+  createdAt  DateTime @default(now())
+
+  @@unique([email, token])
+  @@map("password_reset_tokens")
+}
+
+// 项目模型
+model Project {
+  id          String    @id @default(cuid())
+  name        String
+  description String?
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  novels      Novel[]
+}
+
+// 小说模型
+model Novel {
+  id          String        @id @default(cuid())
+  title       String
+  subtitle    String?
+  description String?
+  genre       String
+  style       String
+  status      NovelStatus  @default(DRAFT)
+  coverImage  String?
+  userId      String
+  projectId   String?
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project     Project?     @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  outline     Outline?
+  chapters    Chapter[]
+  characters  Character[]
+  storyboard  Storyboard?
+}
+
+enum NovelStatus {
+  DRAFT
+  OUTLINE
+  WRITING
+  COMPLETED
+  PUBLISHED
+}
+
+// 大纲模型
+model Outline {
+  id             String   @id @default(cuid())
+  novelId        String   @unique
+  novel          Novel    @relation(fields: [novelId], references: [id], onDelete: Cascade)
+
+  summary        String
+  theme          String
+  worldBuilding String?
+
+  chapters       Json
+  conflicts      Json
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+// 章节模型
+model Chapter {
+  id            String         @id @default(cuid())
+  novelId       String
+  novel         Novel         @relation(fields: [novelId], references: [id], onDelete: Cascade)
+
+  chapterNumber Int
+  title         String
+  content       String        @db.Text
+  summary       String?
+  wordCount     Int           @default(0)
+
+  status        ChapterStatus @default(DRAFT)
+
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  scenes        Scene[]
+
+  @@unique([novelId, chapterNumber])
+}
+
+enum ChapterStatus {
+  DRAFT
+  GENERATING
+  REVIEW
+  COMPLETED
+}
+
+// 场景模型
+model Scene {
+  id          String   @id @default(cuid())
+  chapterId   String?
+  chapter     Chapter? @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  sceneNumber Int
+  title       String
+  description String
+  location    String?
+  timeOfDay   String?
+  mood        String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  shots       Shot[]
+}
+
+// 镜头模型
+model Shot {
+  id          String   @id @default(cuid())
+  sceneId     String
+  scene       Scene    @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+
+  shotNumber  Int
+  shotType    String
+  angle       String?
+  movement    String?
+  duration    Float
+
+  description String
+  dialogue    String?
+  audioPrompt String?
+
+  imagePrompt String?
+  imageUrl    String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 人物模型
+model Character {
+  id           String   @id @default(cuid())
+  novelId      String?  // 改为可选，支持独立角色
+  novel        Novel?   @relation(fields: [novelId], references: [id], onDelete: Cascade)
+
+  // 用户关联（用于独立角色）
+  userId       String?
+
+  name         String
+  role         String
+  appearance   String
+  personality  String
+  background   String?
+  avatarPrompt String?
+  avatarUrl    String?
+
+  // 多角度头像（用于 Veo 视频生成）
+  avatarFrontUrl    String?  // 正面头像
+  avatarSideUrl     String?  // 侧面头像
+  avatarBackUrl     String?  // 背面头像
+  avatarNeutralUrl  String?  // 中性表情
+  avatarHappyUrl    String?  // 开心表情
+  avatarSadUrl      String?  // 悲伤表情
+  avatarAngryUrl    String?  // 愤怒表情
+  avatarSurprisedUrl String? // 惊讶表情
+
+  // 存储所有头像 URL 的 JSON（方便前端使用）
+  avatarUrls Json?
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// 分镜模型
+model Storyboard {
+  id           String            @id @default(cuid())
+  novelId      String            @unique
+  novel        Novel             @relation(fields: [novelId], references: [id], onDelete: Cascade)
+
+  visualStyle  String
+  colorPalette String?
+  aspectRatio  String            @default("16:9")
+
+  shots        Json
+
+  status       StoryboardStatus  @default(PENDING)
+  progress     Float             @default(0)
+
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+}
+
+enum StoryboardStatus {
+  PENDING
+  ANALYZING
+  GENERATING
+  REVIEW
+  COMPLETED
+}
+
+// 视频模型
+model Video {
+  id           String       @id @default(cuid())
+  title        String
+  description  String?
+  novelId      String
+  userId       String
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  visualStyle  String
+  resolution   String      @default("1080p")
+  aspectRatio  String      @default("16:9")
+  fps          Int         @default(24)
+
+  audioUrl     String?
+  duration     Float?
+
+  status       VideoStatus @default(PENDING)
+  progress     Float       @default(0)
+
+  videoUrl     String?
+  thumbnailUrl String?
+
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+enum VideoStatus {
+  PENDING
+  ANALYZING
+  STORYBOARD
+  AUDIO_GEN
+  IMAGE_GEN
+  VIDEO_GEN
+  RENDERING
+  COMPLETED
+  FAILED
+}
+
+enum Subscription {
+  FREE
+  PRO
+  ENTERPRISE
+}
+
+// 工作流执行模型
+model WorkflowExecution {
+  id             String   @id @default(cuid())
+  userId         String?
+  config         Json     // 工作流配置
+  status         String   @default("idle") // idle, running, paused, completed, failed, cancelled
+  currentStep    String?  // 当前执行步骤
+  completedSteps Json     @default("[]") // 已完成步骤列表 (string[])
+  progress       Json?    // 进度信息 (WorkflowProgress)
+  result         Json?    // 结果数据
+  error          String?  // 错误信息
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
